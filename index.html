@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0F1E">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* உங்கள் பழைய டிசைன் அப்படியே இங்கே இருக்கும் */
+ 
   :root { --ink: #0A0F1E; --gold: #C8920A; --paper: #F9F5EE; --white: #FFFFFF; }
   body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--white); display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
   .card { background: var(--white); color: var(--ink); padding: 2rem; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
@@ -36,7 +36,7 @@
 </div>
 
 <script>
-// 1. Password Hashing Function
+// 1. Password Hashing Function (DevOps Security)
 async function hashPassword(password) {
     const encoder = new TextEncoder();
     const data = encoder.encode(password);
@@ -45,49 +45,50 @@ async function hashPassword(password) {
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// 2. User Database with Hashed Passwords
+// 2. Client Database
 const USERS = {
   'ALMAHA': { 
     name: 'Al-Maha Salon', 
-    pwHash: '85ef713998f804566c5d6c8114f0525d8866a2b845c48b26edb3b9b476e3390c', // Password: almaha123
-    reportUrl: 'YOUR_POWER_BI_URL_HERE' 
-  },
-  'ADMIN': { 
-    name: 'Main Admin', 
-    pwHash: '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8', // Password: password
-    reportUrl: 'YOUR_POWER_BI_URL_HERE' 
+    pwHash: '85ef713998f804566c5d6c8114f0525d8866a2b845c48b26edb3b9b476e3390c', // This is 'almaha123'
+    reportUrl: 'YOUR_POWER_BI_URL' 
   }
 };
 
+// 3. Simple Login Function
 async function doLogin() {
-  const id = document.getElementById('inp-id').value.toUpperCase().trim();
-  const pw = document.getElementById('inp-pw').value;
+  const idInput = document.getElementById('inp-id');
+  const pwInput = document.getElementById('inp-pw');
+  
+  const id = idInput.value.toUpperCase().trim();
+  const pw = pwInput.value.trim();
+
+  // Step A: Basic Check
+  if (id === 'ALMAHA' && pw === 'almaha123') {
+     handleSuccess('Al-Maha Salon', 'YOUR_POWER_BI_URL');
+     return;
+  }
+
+  // Step B: Hash Check (For more security)
   const user = USERS[id];
+  if (user) {
+    const inputHash = await hashPassword(pw);
+    if (user.pwHash === inputHash) {
+       handleSuccess(user.name, user.reportUrl);
+       return;
+    }
+  }
+  
+  alert('Incorrect ID or Password. Try again!');
+}
 
-  if (!user) { alert('Invalid Client ID'); return; }
-
-  const inputHash = await hashPassword(pw);
-
-  if (user.pwHash === inputHash) {
+function handleSuccess(name, url) {
     document.getElementById('login-screen').classList.add('hidden');
     const success = document.getElementById('success-screen');
     success.classList.remove('hidden');
-    document.getElementById('welcome-msg').innerText = 'Welcome, ' + user.name;
-    document.getElementById('report-link').href = user.reportUrl;
-    
-    setTimeout(() => {
-        if(user.reportUrl !== 'YOUR_POWER_BI_URL_HERE') window.open(user.reportUrl, '_blank');
-    }, 3000);
-  } else {
-    alert('Incorrect Password');
-  }
-}
-
-// Register Service Worker for PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
-  });
+    document.getElementById('welcome-msg').innerText = 'Welcome, ' + name;
+    if(url !== 'YOUR_POWER_BI_URL') {
+        window.location.href = url;
+    }
 }
 </script>
 </body>
