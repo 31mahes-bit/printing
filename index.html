@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A0F1E">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
- 
+  /* உங்கள் பழைய டிசைன் அப்படியே இங்கே இருக்கும் */
   :root { --ink: #0A0F1E; --gold: #C8920A; --paper: #F9F5EE; --white: #FFFFFF; }
   body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--white); display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
   .card { background: var(--white); color: var(--ink); padding: 2rem; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
@@ -50,7 +50,7 @@ const USERS = {
   'ALMAHA': { 
     name: 'Al-Maha Salon', 
     pwHash: '85ef713998f804566c5d6c8114f0525d8866a2b845c48b26edb3b9b476e3390c', // This is 'almaha123'
-    reportUrl: 'YOUR_POWER_BI_URL' 
+    reportUrl: 'file:///C:/Users/MaheshPerumal/Downloads/printing_press_drillthrough_dashboard.html' 
   }
 };
 
@@ -64,7 +64,7 @@ async function doLogin() {
 
   // Step A: Basic Check
   if (id === 'ALMAHA' && pw === 'almaha123') {
-     handleSuccess('Al-Maha Salon', 'YOUR_POWER_BI_URL');
+     handleSuccess('Al-Maha Salon', 'file:///C:/Users/MaheshPerumal/Downloads/printing_press_drillthrough_dashboard.html');
      return;
   }
 
@@ -86,7 +86,7 @@ function handleSuccess(name, url) {
     const success = document.getElementById('success-screen');
     success.classList.remove('hidden');
     document.getElementById('welcome-msg').innerText = 'Welcome, ' + name;
-    if(url !== 'YOUR_POWER_BI_URL') {
+    if(url !== 'file:///C:/Users/MaheshPerumal/Downloads/printing_press_drillthrough_dashboard.html') {
         window.location.href = url;
     }
 }
